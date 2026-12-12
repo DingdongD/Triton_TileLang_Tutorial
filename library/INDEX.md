@@ -93,22 +93,22 @@
 
 | 文件 | 分类 | 相关实验 |
 | --- | --- | --- |
-| [ex1-vector_add-en/vector_add.ipynb](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add-en/vector_add.ipynb) | 笔记本 | [01](../lessons/core/01_add.py) |
+| [ex1-vector_add-en/vector_add.ipynb](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add-en/vector_add.ipynb) | 笔记本 | [01](../lessons/core/01_add.py) / [50](../lessons/syntax/50_launch.py) / [51](../lessons/syntax/51_lanes.py) / [52](../lessons/syntax/52_load_store.py) / [53](../lessons/syntax/53_mask.py) |
 | [README.en.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/README.en.md) | 讲义 | — |
 | [README.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/README.md) | 讲义 | — |
 | [autotune_cover.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/autotune_cover.md) | 讲义 | [18](../lessons/triton/18_autotune.py) |
-| [ex1-vector_add-en/blog.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add-en/blog.md) | 讲义 | [01](../lessons/core/01_add.py) |
-| [ex1-vector_add/blog.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add/blog.md) | 讲义 | [01](../lessons/core/01_add.py) |
-| [ex2-matrix_transpose/blog.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex2-matrix_transpose/blog.md) | 讲义 | [02](../lessons/core/02_transpose.py) / [20](../lessons/tilelang/20_tile_transpose.py) |
+| [ex1-vector_add-en/blog.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add-en/blog.md) | 讲义 | [01](../lessons/core/01_add.py) / [50](../lessons/syntax/50_launch.py) / [51](../lessons/syntax/51_lanes.py) / [52](../lessons/syntax/52_load_store.py) / [53](../lessons/syntax/53_mask.py) |
+| [ex1-vector_add/blog.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add/blog.md) | 讲义 | [01](../lessons/core/01_add.py) / [50](../lessons/syntax/50_launch.py) / [51](../lessons/syntax/51_lanes.py) / [52](../lessons/syntax/52_load_store.py) / [53](../lessons/syntax/53_mask.py) |
+| [ex2-matrix_transpose/blog.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex2-matrix_transpose/blog.md) | 讲义 | [02](../lessons/core/02_transpose.py) / [20](../lessons/tilelang/20_tile_transpose.py) / [57](../lessons/syntax/57_stride.py) / [58](../lessons/syntax/58_broadcast.py) |
 | [homework/homework1.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/homework/homework1.md) | 讲义 | [10](../lessons/indexing/10_copy.py) / [11](../lessons/indexing/11_rgba.py) / [12](../lessons/indexing/12_reverse.py) |
-| [language_cover.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/language_cover.md) | 讲义 | [13](../lessons/triton/13_reduce.py) / [17](../lessons/triton/17_scan.py) / [46](../lessons/triton/46_dropout.py) |
+| [language_cover.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/language_cover.md) | 讲义 | [13](../lessons/triton/13_reduce.py) / [17](../lessons/triton/17_scan.py) / [46](../lessons/triton/46_dropout.py) / [54](../lessons/syntax/54_where.py) / [55](../lessons/syntax/55_constexpr.py) / [56](../lessons/syntax/56_cast.py) / [59](../lessons/syntax/59_reduce.py) / [60](../lessons/syntax/60_loop.py) / [61](../lessons/syntax/61_dot.py) |
 | [other_repo.md](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/other_repo.md) | 讲义 | — |
-| [ex1-vector_add/vector_add.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add/vector_add.py) | 示例 | [01](../lessons/core/01_add.py) |
-| [ex1-vector_add/vector_add_kernel.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add/vector_add_kernel.py) | 示例 | [01](../lessons/core/01_add.py) |
-| [ex2-matrix_transpose/matrix_transpose.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex2-matrix_transpose/matrix_transpose.py) | 示例 | [02](../lessons/core/02_transpose.py) / [20](../lessons/tilelang/20_tile_transpose.py) |
-| [ex2-matrix_transpose/matrix_transpose_kernel.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex2-matrix_transpose/matrix_transpose_kernel.py) | 示例 | [02](../lessons/core/02_transpose.py) / [20](../lessons/tilelang/20_tile_transpose.py) |
+| [ex1-vector_add/vector_add.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add/vector_add.py) | 示例 | [01](../lessons/core/01_add.py) / [50](../lessons/syntax/50_launch.py) / [51](../lessons/syntax/51_lanes.py) / [52](../lessons/syntax/52_load_store.py) / [53](../lessons/syntax/53_mask.py) |
+| [ex1-vector_add/vector_add_kernel.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add/vector_add_kernel.py) | 示例 | [01](../lessons/core/01_add.py) / [50](../lessons/syntax/50_launch.py) / [51](../lessons/syntax/51_lanes.py) / [52](../lessons/syntax/52_load_store.py) / [53](../lessons/syntax/53_mask.py) |
+| [ex2-matrix_transpose/matrix_transpose.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex2-matrix_transpose/matrix_transpose.py) | 示例 | [02](../lessons/core/02_transpose.py) / [20](../lessons/tilelang/20_tile_transpose.py) / [57](../lessons/syntax/57_stride.py) / [58](../lessons/syntax/58_broadcast.py) |
+| [ex2-matrix_transpose/matrix_transpose_kernel.py](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex2-matrix_transpose/matrix_transpose_kernel.py) | 示例 | [02](../lessons/core/02_transpose.py) / [20](../lessons/tilelang/20_tile_transpose.py) / [57](../lessons/syntax/57_stride.py) / [58](../lessons/syntax/58_broadcast.py) |
 | [LICENSE](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/LICENSE) | 导读 | — |
-| [ex1-vector_add-en/vector_add.html](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add-en/vector_add.html) | 网页源码 | [01](../lessons/core/01_add.py) |
+| [ex1-vector_add-en/vector_add.html](https://github.com/dsl-learn/triton-tutorial/blob/46ddd958bf4b182d06e9346bfbaae128cb26e7d3/ex1-vector_add-en/vector_add.html) | 网页源码 | [01](../lessons/core/01_add.py) / [50](../lessons/syntax/50_launch.py) / [51](../lessons/syntax/51_lanes.py) / [52](../lessons/syntax/52_load_store.py) / [53](../lessons/syntax/53_mask.py) |
 
 ## [VikParuchuri/triton_tutorial](https://github.com/VikParuchuri/triton_tutorial/tree/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a)
 
@@ -116,10 +116,58 @@
 
 | 文件 | 分类 | 相关实验 |
 | --- | --- | --- |
-| [01_gpu_basics.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/01_gpu_basics.ipynb) | 笔记本 | [00](../lessons/core/00_check.py) |
-| [02_vector_addition.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/02_vector_addition.ipynb) | 笔记本 | [01](../lessons/core/01_add.py) |
-| [03_small_matrix_multiplication.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/03_small_matrix_multiplication.ipynb) | 笔记本 | [04](../lessons/core/04_matmul.py) |
-| [04_softmax_fwd_bwd.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/04_softmax_fwd_bwd.ipynb) | 笔记本 | [03](../lessons/core/03_softmax.py) |
-| [05_block_matmul.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/05_block_matmul.ipynb) | 笔记本 | [04](../lessons/core/04_matmul.py) / [25](../lessons/tilelang/25_tile_bmm.py) |
+| [01_gpu_basics.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/01_gpu_basics.ipynb) | 笔记本 | [00](../lessons/core/00_check.py) / [50](../lessons/syntax/50_launch.py) / [51](../lessons/syntax/51_lanes.py) |
+| [02_vector_addition.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/02_vector_addition.ipynb) | 笔记本 | [01](../lessons/core/01_add.py) / [52](../lessons/syntax/52_load_store.py) / [53](../lessons/syntax/53_mask.py) |
+| [03_small_matrix_multiplication.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/03_small_matrix_multiplication.ipynb) | 笔记本 | [04](../lessons/core/04_matmul.py) / [58](../lessons/syntax/58_broadcast.py) / [61](../lessons/syntax/61_dot.py) |
+| [04_softmax_fwd_bwd.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/04_softmax_fwd_bwd.ipynb) | 笔记本 | [03](../lessons/core/03_softmax.py) / [59](../lessons/syntax/59_reduce.py) |
+| [05_block_matmul.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/05_block_matmul.ipynb) | 笔记本 | [04](../lessons/core/04_matmul.py) / [25](../lessons/tilelang/25_tile_bmm.py) / [60](../lessons/syntax/60_loop.py) |
 | [06_matmul_fwd_bwd.ipynb](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/06_matmul_fwd_bwd.ipynb) | 笔记本 | [19](../lessons/triton/19_mm_grad.py) / [07](../lessons/core/07_tile_fuse.py) |
 | [README.md](https://github.com/VikParuchuri/triton_tutorial/blob/4f3e9ddbd923407447aa15cf2af1faf21b2adb8a/README.md) | 讲义 | — |
+
+## [fla-org/flash-linear-attention](https://github.com/fla-org/flash-linear-attention/tree/668b8d5942d8770c4bde2e53540f1e31c3fdf803)
+
+共 28 个可浏览条目。
+
+| 文件 | 分类 | 相关实验 |
+| --- | --- | --- |
+| [fla/layers/kda.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/layers/kda.py) | 示例 | [62](../lessons/kda/62_qk_norm.py) / [63](../lessons/kda/63_gates.py) / [66](../lessons/kda/66_recurrent.py) |
+| [fla/ops/kda/__init__.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/__init__.py) | 示例 | — |
+| [fla/ops/kda/backends/__init__.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/__init__.py) | 示例 | — |
+| [fla/ops/kda/backends/flash_kda.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/flash_kda.py) | 示例 | [66](../lessons/kda/66_recurrent.py) / [67](../lessons/kda/67_varlen.py) |
+| [fla/ops/kda/backends/tilelang/__init__.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/tilelang/__init__.py) | 示例 | — |
+| [fla/ops/kda/backends/tilelang/chunk_bwd_wy.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/tilelang/chunk_bwd_wy.py) | 示例 | — |
+| [fla/ops/kda/chunk.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk.py) | 示例 | [64](../lessons/kda/64_prefix.py) / [69](../lessons/kda/69_chunk.py) |
+| [fla/ops/kda/chunk_bwd.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_bwd.py) | 示例 | — |
+| [fla/ops/kda/chunk_bwd_h.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_bwd_h.py) | 示例 | — |
+| [fla/ops/kda/chunk_bwd_intra.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_bwd_intra.py) | 示例 | — |
+| [fla/ops/kda/chunk_bwd_o.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_bwd_o.py) | 示例 | — |
+| [fla/ops/kda/chunk_bwd_wy.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_bwd_wy.py) | 示例 | — |
+| [fla/ops/kda/chunk_fwd.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_fwd.py) | 示例 | [64](../lessons/kda/64_prefix.py) / [69](../lessons/kda/69_chunk.py) |
+| [fla/ops/kda/chunk_fwd_h.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_fwd_h.py) | 示例 | [64](../lessons/kda/64_prefix.py) / [69](../lessons/kda/69_chunk.py) |
+| [fla/ops/kda/chunk_fwd_intra.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_fwd_intra.py) | 示例 | [64](../lessons/kda/64_prefix.py) / [69](../lessons/kda/69_chunk.py) |
+| [fla/ops/kda/chunk_fwd_wy.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/chunk_fwd_wy.py) | 示例 | [64](../lessons/kda/64_prefix.py) / [69](../lessons/kda/69_chunk.py) |
+| [fla/ops/kda/fused_recurrent.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/fused_recurrent.py) | 示例 | [65](../lessons/kda/65_delta.py) / [66](../lessons/kda/66_recurrent.py) / [67](../lessons/kda/67_varlen.py) |
+| [fla/ops/kda/gate.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/gate.py) | 示例 | [63](../lessons/kda/63_gates.py) / [64](../lessons/kda/64_prefix.py) / [68](../lessons/kda/68_gate_grad.py) |
+| [fla/ops/kda/naive.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/naive.py) | 示例 | [65](../lessons/kda/65_delta.py) / [66](../lessons/kda/66_recurrent.py) / [67](../lessons/kda/67_varlen.py) / [69](../lessons/kda/69_chunk.py) |
+| [fla/ops/kda/backends/triton_ascend/__init__.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/__init__.py) | 昇腾 | — |
+| [fla/ops/kda/backends/triton_ascend/chunk_bwd.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/chunk_bwd.py) | 昇腾 | — |
+| [fla/ops/kda/backends/triton_ascend/chunk_fwd_wy.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/chunk_fwd_wy.py) | 昇腾 | — |
+| [fla/ops/kda/backends/triton_ascend/chunk_intra.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/chunk_intra.py) | 昇腾 | — |
+| [fla/ops/kda/backends/triton_ascend/chunk_intra_token_parallel.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/chunk_intra_token_parallel.py) | 昇腾 | — |
+| [fla/ops/kda/backends/triton_ascend/fused_recurrent.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/fused_recurrent.py) | 昇腾 | — |
+| [fla/ops/kda/backends/triton_ascend/gate.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/gate.py) | 昇腾 | — |
+| [fla/ops/kda/backends/triton_ascend/wy_tail.py](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda/backends/triton_ascend/wy_tail.py) | 昇腾 | — |
+| [LICENSE](https://github.com/fla-org/flash-linear-attention/blob/668b8d5942d8770c4bde2e53540f1e31c3fdf803/LICENSE) | 导读 | — |
+
+## [NVlabs/kda](https://github.com/NVlabs/kda/tree/f539baab8e46712eb03c88562fc9d9c4b0798aa3)
+
+共 6 个可浏览条目。
+
+| 文件 | 分类 | 相关实验 |
+| --- | --- | --- |
+| [Kimi Delta Attention / Blackwell 实现说明](https://github.com/NVlabs/kda/blob/f539baab8e46712eb03c88562fc9d9c4b0798aa3/README.md) | 讲义 | [63](../lessons/kda/63_gates.py) / [66](../lessons/kda/66_recurrent.py) / [67](../lessons/kda/67_varlen.py) / [69](../lessons/kda/69_chunk.py) |
+| [TIRx / 反向接口与限制](https://github.com/NVlabs/kda/blob/f539baab8e46712eb03c88562fc9d9c4b0798aa3/kda-tirx-bwd/README.md) | 讲义 | [68](../lessons/kda/68_gate_grad.py) |
+| [kda-cake-cute / 前向入口](https://github.com/NVlabs/kda/blob/f539baab8e46712eb03c88562fc9d9c4b0798aa3/kda-cake-cute/kernel.py) | 示例 | [63](../lessons/kda/63_gates.py) / [66](../lessons/kda/66_recurrent.py) / [67](../lessons/kda/67_varlen.py) / [69](../lessons/kda/69_chunk.py) |
+| [kda-cake-ptx / 前向入口](https://github.com/NVlabs/kda/blob/f539baab8e46712eb03c88562fc9d9c4b0798aa3/kda-cake-ptx/kernel.py) | 示例 | [63](../lessons/kda/63_gates.py) / [66](../lessons/kda/66_recurrent.py) / [67](../lessons/kda/67_varlen.py) / [69](../lessons/kda/69_chunk.py) |
+| [kda-tirx / 前向入口](https://github.com/NVlabs/kda/blob/f539baab8e46712eb03c88562fc9d9c4b0798aa3/kda-tirx/kernel.py) | 示例 | [63](../lessons/kda/63_gates.py) / [66](../lessons/kda/66_recurrent.py) / [67](../lessons/kda/67_varlen.py) / [69](../lessons/kda/69_chunk.py) |
+| [LICENSE](https://github.com/NVlabs/kda/blob/f539baab8e46712eb03c88562fc9d9c4b0798aa3/LICENSE) | 导读 | — |

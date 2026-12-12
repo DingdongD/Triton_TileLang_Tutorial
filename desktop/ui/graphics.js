@@ -2,6 +2,15 @@
 const draws = {}
 function vizMode(id) {
   const i=Number(id)
+  if([51,52,54,55,56,58,59,62,67,70,71,73].includes(i))return 'pairs'
+  if(i===50)return 'launch'
+  if(i===57)return 'views'
+  if(i===60)return 'sum'
+  if(i===61||i===69)return 'mm'
+  if(i===72)return 'rotation'
+  if(i===63||i===68)return 'decay'
+  if(i===64)return 'prefix'
+  if(i===65||i===66)return 'delta'
   if([15,39,45].includes(i))return 'rotation'
   if([8,14,38,40].includes(i))return 'normal'
   if ([30,31,33,34,35,37,42].includes(i)) return 'attn'
@@ -12,7 +21,7 @@ function vizMode(id) {
 }
 function graphic(key){
   const type=vizMode(key)
-  const m=draws[key] ||= {v:type==='attn'?7:type==='block'?19:type==='mm'?1:type==='trans'?7:12, causal:![33,35,37].includes(+key)}
+  const m=draws[key] ||= {v:type==='launch'?4:type==='delta'?10:type==='views'?8:type==='decay'?20:type==='prefix'?9:type==='sum'?19:type==='attn'?7:type==='block'?19:type==='mm'?1:type==='trans'?7:12, causal:![33,35,37].includes(+key)}
   let svg='', caption='', result='', title='', low=1, high=24, unit=''
   function rect(x,y,w,h,fill,rad=3,stroke='none'){
     svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="'+fill+'" stroke="'+stroke+'" />'
@@ -21,7 +30,86 @@ function graphic(key){
     svg+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'" font-size="'+size+'" font-family="Segoe UI, Microsoft YaHei UI">'+s+'</text>'
   }
   let v=+m.v
-  if(type==='rotation'){
+if(type==='delta'){
+    title='沿单位键写入状态';low=0;high=20;unit='β = '+(v/20).toFixed(2)
+    const beta=v/20, after=2+6*beta
+    ;[['原读数',2,'#8194b3'],['写入后',after,'#425fee'],['目标值',8,'#069f8f']].forEach(([label,n,col],i)=>{
+      const y=18+i*42
+      txt(32,y+16,label)
+      rect(70,y,236,23,'#e9eff8',5);rect(70,y,n*29.5,23,col,5)
+      txt(331,y+16,n.toFixed(1),col,12)
+    })
+    txt(176,154,'新读数 = 2 + β × (8 − 2)')
+    result='残差 '+(8-after).toFixed(2)
+    caption='假定键已归一化，衰减后的读数为 2，目标为 8。当前写回 '+(after-2).toFixed(2)+'，剩余误差占 '+Math.round((1-beta)*100)+'%。'
+  }else if(type==='decay'){
+    title='两种门控的保留比例';low=0;high=40
+    const z=(v-20)/4
+    unit='z = '+z.toFixed(2)
+    const soft=x=>1/(1+Math.exp(x)),k3=x=>Math.exp(-5/(1+Math.exp(-x)))
+    rect(18,20,1,108,'#b7c6dd');rect(18,128,324,1,'#b7c6dd')
+    for(let i=0;i<=160;i++){
+      const x=i/16-5
+      rect(18+i*2,126-106*soft(x),2,3,'#4361e8')
+      rect(18+i*2,126-106*k3(x),2,3,'#069f8f')
+    }
+    rect(18+v*8,15,1,115,'#9aa9c6')
+    txt(87,151,'Softplus  '+soft(z).toFixed(3),'#4361e8')
+    txt(256,151,'K3  '+k3(z).toFixed(3),'#069f8f')
+    result='A_log = 0'
+    caption='纵轴画的是 exp(g)，范围 0 到 1。向右拖动，比较两条曲线如何压低旧状态的贡献。'
+  }else if(type==='prefix'){
+    title='块内衰减与重置';high=16;unit='时刻 '+v
+    const decay=0.7
+    for(let i=0;i<16;i++){
+      const h=128*Math.pow(decay,1+i%8),x=13+i*21
+      rect(x,126-h,16,h,i===v-1?'#07a48f':i<8?'#4464e8':'#8a9dee')
+      txt(x+8,144,i+1,'#64769a',10)
+    }
+    rect(178,16,1,115,'#b5c2d8')
+    result='保留 '+Math.round(100*Math.pow(decay,1+(v-1)%8))+'%'
+    caption='每步保留 70%，每 8 步重新计算块内前缀。第 9 步重新从 70% 开始，块间状态另行传递。'
+  }else if(type==='launch'){
+    title='启动网格与写入位置';high=7;unit='grid = ('+v+',)'
+    for(let i=0;i<7;i++){
+      const on=i<v,x=10+49*i
+      rect(x,24,42,34,on?'#4966e8':'#e5ebf6',6)
+      txt(x+21,45,on?'pid '+i:'—',on?'white':'#acbacd')
+      if(on)txt(x+21,83,'↓','#4564df',18)
+      rect(x,99,42,34,on?'#d2f5ed':'#edf1f8',6)
+      txt(x+21,120,on?i:'·',on?'#067f70':'#99a9be',14)
+    }
+    result=v+' 个实例'
+    caption='每个实例把编号写到同号位置。输出为 ['+Array.from({length:v},(_,i)=>i).join(', ')+']。'
+  }else if(type==='views'){
+    title='二维下标与地址';high=12;unit='第 '+v+' 项'
+    const row=Math.floor((v-1)/3),c=(v-1)%3
+    for(let i=0;i<12;i++){
+      const r=Math.floor(i/3),j=i%3
+      ;[i,r*6+j*2].forEach((n,p)=>{
+        const x=23+181*p+43*j,y=13+30*r
+        rect(x,y,39,26,i===v-1?(p?'#07a58e':'#4c68df'):'#e6ebf6')
+        txt(x+19,y+17,p?n:'('+r+','+j+')',i===v-1?'white':'#526791')
+      })
+    }
+    txt(86,151,'逻辑下标');txt(264,151,'相对地址');txt(175,77,'→','#8093af',18)
+    result='stride (6, 2)'
+    caption='向下走 '+row+' 行，向右走 '+c+' 列。相对首元素偏移 '+row+' × 6 + '+c+' × 2 = '+(row*6+c*2)+'。'
+  }else if(type==='sum'){
+    title='沿列累加，再做归约';high=24;unit='n = '+v
+    for(let j=0;j<8;j++){
+      let total=0
+      for(let r=0;r<3;r++){
+        const x=11+j*43,y=8+r*35,i=8*r+j
+        if(i<v)total+=i
+        rect(x,y,39,28,i<v?'#dce5ff':'#edf0f6',4)
+        txt(x+19,y+18,i<v?i:'·',i<v?'#2746c0':'#98a7c2')
+      }
+      rect(11+j*43,120,39,28,'#d6f3ee',4);txt(30+j*43,138,total,'#047e70')
+    }
+    result='总和 '+v*(v-1)/2
+    caption='蓝色为有效的输入下标值，灰色补 0。绿色是每列的累加器，最后把这 8 个数相加。'
+  }else if(type==='rotation'){
     high=36;title='旋转与向量夹角';unit=(v*10)+'°'
     const a=v*Math.PI/18,x=76+54*Math.cos(a),y=76-54*Math.sin(a)
     svg+='<circle cx="76" cy="76" r="54" fill="white" stroke="#c6d4eb"/><path d="M10 76H142 M76 10V142" stroke="#c6d4eb"/><path d="M76 76H130" stroke="#94a3cf" stroke-width="3"/><path d="M76 76L'+x+' '+y+'" stroke="#345ce0" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#08aa92"/>'

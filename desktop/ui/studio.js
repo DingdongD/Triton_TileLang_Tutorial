@@ -8,7 +8,7 @@ let api,S,cm,L,lab,mode='board',tab='study',filter='全部',dirty=false,rev=0,sa
 let saving=Promise.resolve(),running=false,testing=false,zoom=16,notice,activity='all',day=localDay(),customKey=''
 let lib={src:'',kind:'',q:'',related:false,entry:null,idx:null,top:0},requestId=0
 const chats={},answers={},readScroll={},attempts={},openDocs={}
-const groups={0:'起步 · 双框架',10:'索引练习',13:'Triton 进阶',20:'TileLang 进阶',26:'模型算子',32:'FlashAttention',38:'TileLang 实战',46:'Triton 实战'}
+const groups={0:'环境准备',1:'双框架对照',10:'索引练习',13:'Triton 进阶',20:'TileLang 进阶',26:'模型算子',32:'FlashAttention',38:'TileLang 实战',46:'Triton 实战',50:'Triton 基础语法',62:'KDA · Kimi Delta',70:'NVlabs KDA 案例'}
 const markdown=markdownit({html:false,linkify:false,typographer:false})
 markdown.use(texmath,{engine:katex,delimiters:['dollars','brackets'],katexOptions:{throwOnError:false,trust:false,strict:'ignore',maxExpand:300,maxSize:16}})
 let images={}
@@ -20,8 +20,13 @@ markdown.renderer.rules.fence=(tokens,i)=>'<pre><code class="'+(/^(python|py)\b/
 function md(s,pics={}){images=pics;return markdown.render(s||'')}
 function toast(s){clearTimeout(notice);$('#toast').textContent=s;$('#toast').hidden=false;notice=setTimeout(()=>$('#toast').hidden=true,3600)}
 function idLabel(k){return /^\d+$/.test(k)?String(k).padStart(2,'0'):'✧'}
+// Display order is independent of stable lesson IDs and saved progress.
+function learningPath(){
+  const a=S.lessons
+  return [a[0], ...a.slice(50,62), ...a.slice(1,50), ...a.slice(62)]
+}
 function items(){
-  return [...S.lessons,...Object.entries(S.custom).map(([id,c])=>({id,title:c.title,tech:'自定义',name:''})),...Object.values(openDocs)]
+  return [...learningPath(),...Object.entries(S.custom).map(([id,c])=>({id,title:c.title,tech:'自定义',name:''})),...Object.values(openDocs)]
 }
 function nav(){
   const n=S.completed.filter(x=>/^\d+$/.test(x)).length
@@ -126,10 +131,11 @@ function study(){
   let title='<div class="row"><div class="tile-label"><span class="chip '+(L.tech==='TileLang'?'green':'')+'">'+e(L.tech)+'</span><span class="kicker">'+(own?'MY EXERCISE':'LAB  /  '+idLabel(id))+'</span></div><div class="row">'+fonts()+'</div></div>'
   const official=/^\d+$/.test(id)
   let extras=official?graphic(id):''
-  if(official)extras+='<div class="question quick"><small>随堂快答 · 输入数字</small><p>'+e(questions[id][0])+'</p><div class="row"><input id="quick" type="number" placeholder="你的答案">'+btn('quick','检查','','pale')+'</div><p id="feedback" aria-live="polite"></p></div>'
+  if(official)extras+='<div class="question quick"><small>随堂快答 · 输入数字</small><p>'+e(questions[id][0])+'</p><div class="row"><input id="quick" type="number" step="any" placeholder="你的答案">'+btn('quick','检查','','pale')+'</div><p id="feedback" aria-live="polite"></p></div>'
   let foot=official?btn('related','相关阅读','library-big')+btn('next','下一课','arrow-right'):own?btn('editex','编辑题目','pencil'):''
   const expected=lab.expected?'<div class="callout">输出应含有 <code>'+e(lab.expected)+'</code></div>':''
   let hint=official?'<div class="prompt"><b>现在试试看</b><p>在右侧白板替换 TODO，并用测试检查结果。想从头写，可以在白板菜单中清空。卡住时再展开提示或对照参考。</p><div class="row">'+btn('hint','给我提示','lightbulb','line')+btn('askHint','问助教','sparkles','pale')+'</div><div id="hint" hidden></div></div>':''
+  if(L.group==='syntax')hint=hint.replace('替换 TODO','把 pass 替换为一行代码')
   return '<div class="scroll">'+title+'<h1>'+e(L.title)+'</h1><article>'+md(intro)+expected+extras+md(part.join('\n\n'))+'</article>'+hint+'<small>白板按课独立保存 · F5 执行 · Ctrl+S 保存</small></div><div class="bottom">'+readBtn(id)+'<div class="spacer"></div>'+foot+'</div>'
 }
 function guide(){return '<div class="scroll"><div class="row">'+btn('study','返回本课','arrow-left')+fonts()+'</div><article>'+md(S.guide)+'</article></div>'}
@@ -137,6 +143,15 @@ function select(name,options,chosen){
   return '<select id="'+name+'">'+options.map(([k,t])=>'<option value="'+e(k)+'" '+(chosen===k?'selected':'')+'>'+e(t)+'</option>').join('')+'</select>'
 }
 const more=[
+ ['Triton · 语法 API 速查','https://triton-lang.org/main/python-api/triton.language.html',[50,51,52,53,54,55,56,57,58,59,60,61]],
+ ['Triton · 启动与掩码','https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html',[50,51,52,53]],
+ ['KDA · FLA 的 Triton 源码','https://github.com/fla-org/flash-linear-attention/tree/668b8d5942d8770c4bde2e53540f1e31c3fdf803/fla/ops/kda',[62,63,64,65,66,67,68,69]],
+ ['KDA · NVlabs 的 Blackwell 版本','https://github.com/NVlabs/kda/tree/f539baab8e46712eb03c88562fc9d9c4b0798aa3',[63,66,67,68,69]],
+ ['KDA · Kernel Design Agents','https://nvlabs.github.io/kda/',[70,71,72,73]],
+ ['KDA · Flash-KMeans','https://github.com/svg-project/flash-kmeans/pull/23',[70]],
+ ['KDA · Cosmos3 cat-pad','https://github.com/sgl-project/sglang/pull/29281',[71]],
+ ['KDA · QKNorm + split-RoPE','https://github.com/sgl-project/sglang/pull/29708',[72]],
+ ['KDA · LTX-2 residual gate','https://github.com/sgl-project/sglang/pull/29361',[73]],
  ['Triton 官方 · Fused Attention','https://github.com/triton-lang/triton/blob/main/python/tutorials/06-fused-attention.py',[31,33,34]],
  ['TileLang 官方 · FlashAttention','https://github.com/tile-ai/tilelang/tree/main/examples/flash_attention',[37]],
  ['Dao-AILab · FlashAttention','https://github.com/Dao-AILab/flash-attention',[32,33,34,35,36,37]],
@@ -156,7 +171,7 @@ function results(){
     let title=(t.includes(' / ')?t:t.split('/').pop()).replaceAll('_',' ').replace(/\.(md|ipynb)$/,'')
     if(title==='README')title=t.replace('/README.md','').replaceAll('_',' ')
     return '<button data-do="article" data-id="'+i+'" class="resource" title="'+e(path)+'"><span><small>'+e(src)+'  ·  '+e(k)+(ids.length?'   /   配套实验 '+ids.length:'')+'</small><b>'+e(title)+'</b></span><span>›</span></button>'
-  }).join('')+(!rows.length?'<p class="muted">没有匹配条目，请更换筛选条件。</p>':'')
+  }).join('')+(!rows.length&&!ext?'<p class="muted">没有匹配条目，请更换筛选条件。</p>':'')
 }
 async function openPage(i){
   lib.top=$('#list')?.scrollTop||0
@@ -290,7 +305,7 @@ async function action(cmd,id){
       if(ok)await record('quiz',id)
       break}
     case 'filter':filter=id;nav();break
-    case 'next':return load(String((+L.id+1)%S.lessons.length))
+    case 'next':{const a=learningPath();return load(a[(a.findIndex(x=>x.id===L.id)+1)%a.length].id)}
     case 'save':if(mode==='board'&&await flush()){if(await api.save(L.id,cm.getValue()))toast('白板已保存')}else if(mode==='ref')toast('参考代码只读');break
     case 'wrap':cm.setOption('lineWrapping',!cm.getOption('lineWrapping'));break
     case 'find':cm.focus();cm.execCommand('findPersistent');break
@@ -317,7 +332,7 @@ async function action(cmd,id){
     case 'today':day=localDay();show('stats');break
     case 'day':day=id;show('stats');break
     case 'hint':{
-      const h=$('#hint'),steps=lab.body.split('### ')[1]?.split('\n').slice(1).join('\n')||lab.body
+      const h=$('#hint'),steps=lab.body.split('### ')[L.group==='syntax'?2:1]?.split('\n').slice(1).join('\n')||lab.body
       h.hidden=!h.hidden;h.innerHTML='<article>'+md(steps.split(/[。！？]/).slice(0,2).join('。')+'。')+'</article>';h.scrollIntoView({block:'nearest'});break}
     case 'related':lib={src:'',kind:'',q:'',related:true,top:0};show('library');break
     case 'relatedToggle':lib.related=!lib.related;lib.top=0;show('library');break

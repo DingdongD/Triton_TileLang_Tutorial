@@ -52,10 +52,27 @@ def classify(key, path, chapters):
         return kind, title, labs
     suffix = Path(path).suffix
     kind = {".ipynb": "笔记本", ".py": "示例", ".md": "讲义", ".html": "网页源码"}.get(suffix, "导读")
+    if key == "nvkda":
+        if path == "LICENSE":
+            return kind, path, []
+        if "bwd/" in path:
+            return kind, "TIRx / 反向接口与限制", [68]
+        title = "Kimi Delta Attention / Blackwell 实现说明" if path == "README.md" else path.split("/")[0] + " / 前向入口"
+        return kind, title, [63, 66, 67, 69]
+    if key == "flakda":
+        name = Path(path).name
+        labs = {"naive.py": [65, 66, 67, 69], "gate.py": [63, 64, 68],
+                "kda.py": [62, 63, 66], "fused_recurrent.py": [65, 66, 67],
+                "chunk.py": [64, 69], "flash_kda.py": [66, 67]}.get(name, [])
+        if name.startswith("chunk_fwd"):
+            labs = [64, 69]
+        if "triton_ascend" in path:
+            kind, labs = "昇腾", []
+        return kind, path, labs
     if key == "VikParuchuri":
-        labs = [[0], [1], [4], [3], [4, 25], [19, 7]][int(path[:2])-1] if path[:2].isdigit() else []
+        labs = [[0, 50, 51], [1, 52, 53], [4, 58, 61], [3, 59], [4, 25, 60], [19, 7]][int(path[:2])-1] if path[:2].isdigit() else []
     elif key == "dsl-learn":
-        labs = {"ex1": [1], "ex2": [2, 20], "hom": [10, 11, 12], "aut": [18], "lan": [13, 17, 46]}.get(path[:3], [])
+        labs = {"ex1": [1, 50, 51, 52, 53], "ex2": [2, 20, 57, 58], "hom": [10, 11, 12], "aut": [18], "lan": [13, 17, 46, 54, 55, 56, 59, 60, 61]}.get(path[:3], [])
     else:
         labs = {"01": [7], "02": [5, 20, 22], "00": [0]}.get(path[:2], [])
         if "npu" in path:
@@ -114,7 +131,7 @@ def publish_index(entries):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--local", type=Path, help="Directory containing four local clones by key")
+    parser.add_argument("--local", type=Path, help="Directory containing local clones by key")
     parser.add_argument("--index", action="store_true", help="Maintainer mode: regenerate index")
     args = parser.parse_args()
     base = (Path(os.environ["LOCALAPPDATA"]) if sys.platform == "win32" else

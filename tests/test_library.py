@@ -14,7 +14,10 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(sum(row[3].endswith(".ipynb") for row in rows), 24)
         for kind in ("正文", "解答", "习题", "测验", "参考"):
             self.assertEqual(sum(row[1] == kind for row in rows), 39)
-        self.assertEqual({i for row in rows for i in row[4]}, set(range(50)))
+        self.assertEqual({i for row in rows for i in row[4]}, set(range(70)))
+        self.assertEqual(len(rows), 1144)
+        for key in ("flakda", "nvkda"):
+            self.assertTrue(any(row[0] == key and 66 in row[4] for row in rows))
         for _, _, _, path, _ in rows:
             self.assertNotIn("..", Path(path).parts)
             self.assertFalse(Path(path).is_absolute())

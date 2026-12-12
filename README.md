@@ -2,9 +2,15 @@
 
 在 Windows 上编辑 Python，按 F5 通过 SSH 在 Linux GPU 上执行。在同一个窗口里，左侧选课，中间读讲义、做随堂题或问 AI，右侧写代码和看运行结果。全程不需要在 Windows 安装 CUDA、PyTorch 或 Triton。
 
-[从零开始的学习指南](GUIDE.md) · [50 个可运行实验](lessons/) · [四个仓库原教程](library/INDEX.md) · [RTX 4090 实测记录](docs/validation.md)
+[从零开始的学习指南](GUIDE.md) · [74 个可运行实验](lessons/) · [六个仓库的资料索引](library/INDEX.md) · [RTX 4090 实测记录](docs/validation.md)
 
-![Kernel Lab Triton FlashAttention 实验，使用示例主机名](docs/kernel-lab.png)
+![Kernel Lab Triton 启动网格练习，使用示例主机名](docs/kernel-lab.png)
+
+## 零基础从哪里开始
+
+从 00 检测环境，然后按「下一课」进入 [50–61 单行填空](lessons/syntax/)。启动网格、块内索引、指针、掩码、条件选择、编译期常量、精度、二维步长、广播、归约、循环和矩阵乘各一课。每课在白板上把 pass 替换成一行，按 F5 验证。课号沿用已有存档，学完 61 后会自然接回 01 的完整向量加法。
+
+学过注意力后，打开 [KDA 算子对照表](docs/kda.md)。62–69 学 Kimi Delta Attention，70–73 复现 NVlabs Kernel Design Agents 展示任务中的独立计算。教程库的 flakda 与 nvkda 可查对应源码和说明。
 
 ## 先完成一次加法
 
@@ -40,8 +46,10 @@ py -3.12 -m venv .venv
 | [easy-tilelang](https://github.com/easy-tilelang/tilelang-tutorials) | 17 本 Notebook、10 个 Python 示例及文档和许可 | 32 |
 | [DSL-Learn](https://github.com/dsl-learn/triton-tutorial) | 中英文讲义、Notebook、作业、源码、调优和参考资料 | 16 |
 | [Vik Paruchuri](https://github.com/VikParuchuri/triton_tutorial) | 全部 6 本 Notebook 与说明，缓存含配图 | 7 |
+| [FLA](https://github.com/fla-org/flash-linear-attention/tree/main/fla/ops/kda) | KDA 层、算子与后端、许可 | 28 |
+| [NVlabs KDA](https://github.com/NVlabs/kda/tree/260927-kda-for-kda) | 专题说明、前向入口、反向文档与许可 | 6 |
 
-合计 1,110 个可浏览条目。检索范围是标题和文件路径。上游资料只读，Notebook 以源单元展示，图表、公式和交互效果可查阅原站。Git 中保存 [导航](library/INDEX.md)、[版本](library/sources.json) 和 [逐文件索引](library/catalog.json)。正文和图片按各自许可留在本机缓存。仅下面 50 个独立实验经过本项目单卡 GPU 验证。昇腾、CPU 和分布式训练属于扩展阅读。
+合计 1,144 个可浏览条目。检索范围是标题和文件路径。上游资料只读，Notebook 以源单元展示，图表、公式和交互效果可查阅原站。Git 中保存 [导航](library/INDEX.md)、[版本](library/sources.json) 和 [逐文件索引](library/catalog.json)。正文和图片按各自许可留在本机缓存。仅下面 74 个独立实验经过本项目单卡 GPU 验证。昇腾、CPU 和分布式训练属于扩展阅读。
 
 ## 学习路线
 
@@ -97,13 +105,37 @@ py -3.12 -m venv .venv
 | Triton 进阶 | [47 · 原子直方图](lessons/triton/47_histogram.py) | [讲义](GUIDE.md#47--原子直方图) |
 | Triton 进阶 | [48 · 外积与二维广播](lessons/triton/48_outer.py) | [讲义](GUIDE.md#48--外积与二维广播) |
 | Triton 进阶 | [49 · Split-K 矩阵乘](lessons/triton/49_splitk.py) | [讲义](GUIDE.md#49--split-k-矩阵乘) |
+| Triton 语法 | [50 · 启动网格与 program_id](lessons/syntax/50_launch.py) | [讲义](GUIDE.md#50--启动网格与-program_id) |
+| Triton 语法 | [51 · tl.arange 与块内下标](lessons/syntax/51_lanes.py) | [讲义](GUIDE.md#51--tlarange-与块内下标) |
+| Triton 语法 | [52 · 指针与 load / store](lessons/syntax/52_load_store.py) | [讲义](GUIDE.md#52--指针与-load--store) |
+| Triton 语法 | [53 · 尾块 mask 与 other](lessons/syntax/53_mask.py) | [讲义](GUIDE.md#53--尾块-mask-与-other) |
+| Triton 语法 | [54 · tl.where 条件选值](lessons/syntax/54_where.py) | [讲义](GUIDE.md#54--tlwhere-条件选值) |
+| Triton 语法 | [55 · tl.constexpr 编译期分支](lessons/syntax/55_constexpr.py) | [讲义](GUIDE.md#55--tlconstexpr-编译期分支) |
+| Triton 语法 | [56 · 精度转换与 FP32](lessons/syntax/56_cast.py) | [讲义](GUIDE.md#56--精度转换与-fp32) |
+| Triton 语法 | [57 · 二维 grid 与 stride](lessons/syntax/57_stride.py) | [讲义](GUIDE.md#57--二维-grid-与-stride) |
+| Triton 语法 | [58 · 广播与 None 维度](lessons/syntax/58_broadcast.py) | [讲义](GUIDE.md#58--广播与-none-维度) |
+| Triton 语法 | [59 · tl.sum 和 tl.max](lessons/syntax/59_reduce.py) | [讲义](GUIDE.md#59--tlsum-和-tlmax) |
+| Triton 语法 | [60 · range 循环与累加器](lessons/syntax/60_loop.py) | [讲义](GUIDE.md#60--range-循环与累加器) |
+| Triton 语法 | [61 · 从标量到 tl.dot](lessons/syntax/61_dot.py) | [讲义](GUIDE.md#61--从标量到-tldot) |
+| Kimi Delta Attention | [62 · KDA · Q/K 的 L2 归一化](lessons/kda/62_qk_norm.py) | [讲义](GUIDE.md#62--kda--qk-的-l2-归一化) |
+| Kimi Delta Attention | [63 · KDA · 两种衰减门与 β](lessons/kda/63_gates.py) | [讲义](GUIDE.md#63--kda--两种衰减门与-β) |
+| Kimi Delta Attention | [64 · KDA · 分块门控前缀和](lessons/kda/64_prefix.py) | [讲义](GUIDE.md#64--kda--分块门控前缀和) |
+| Kimi Delta Attention | [65 · KDA · 单步 Delta 写入](lessons/kda/65_delta.py) | [讲义](GUIDE.md#65--kda--单步-delta-写入) |
+| Kimi Delta Attention | [66 · KDA · K3 多头递推前向](lessons/kda/66_recurrent.py) | [讲义](GUIDE.md#66--kda--k3-多头递推前向) |
+| Kimi Delta Attention | [67 · KDA · 变长序列与状态隔离](lessons/kda/67_varlen.py) | [讲义](GUIDE.md#67--kda--变长序列与状态隔离) |
+| Kimi Delta Attention | [68 · KDA · 门控反向与 autograd](lessons/kda/68_gate_grad.py) | [讲义](GUIDE.md#68--kda--门控反向与-autograd) |
+| Kimi Delta Attention | [69 · KDA · 块内三角求解](lessons/kda/69_chunk.py) | [讲义](GUIDE.md#69--kda--块内三角求解) |
+| NVlabs KDA 案例 | [70 · K-Means 最近中心分配](lessons/pilot/70_kmeans.py) | [讲义](GUIDE.md#70--k-means-最近中心分配) |
+| NVlabs KDA 案例 | [71 · 因果 Conv3D 前的拼接与填充](lessons/pilot/71_cat_pad.py) | [讲义](GUIDE.md#71--因果-conv3d-前的拼接与填充) |
+| NVlabs KDA 案例 | [72 · QKNorm 与 split-RoPE 融合](lessons/pilot/72_qknorm_rope.py) | [讲义](GUIDE.md#72--qknorm-与-split-rope-融合) |
+| NVlabs KDA 案例 | [73 · Residual Gate 残差门控](lessons/pilot/73_residual_gate.py) | [讲义](GUIDE.md#73--residual-gate-残差门控) |
 
 ## 工程目录
 
 | 目录 | 用途 |
 | --- | --- |
 | desktop / runtime | 桌面界面与远程进程管理。根目录 app.py、remote.py 分别为桌面、命令行入口 |
-| lessons | 按 core、indexing、triton、tilelang、models、attention 分组的独立实验 |
+| lessons | 按 core、indexing、triton、tilelang、models、attention、syntax、kda、pilot 分组的独立实验 |
 | library | 原教程的版本、目录和关联索引 |
 | env / scripts | 依赖、服务器环境、同步和打包工具 |
 | tests / docs | 回归检查、实测结果与界面截图 |

@@ -27,5 +27,28 @@
     "repo": "VikParuchuri/triton_tutorial",
     "rev": "4f3e9ddbd923407447aa15cf2af1faf21b2adb8a",
     "paths": []
+  },
+  {
+    "key": "flakda",
+    "repo": "fla-org/flash-linear-attention",
+    "rev": "668b8d5942d8770c4bde2e53540f1e31c3fdf803",
+    "paths": [
+      "LICENSE",
+      "fla/ops/kda",
+      "fla/layers/kda.py"
+    ]
+  },
+  {
+    "key": "nvkda",
+    "repo": "NVlabs/kda",
+    "rev": "f539baab8e46712eb03c88562fc9d9c4b0798aa3",
+    "paths": [
+      "LICENSE",
+      "README.md",
+      "kda-cake-cute/kernel.py",
+      "kda-tirx/kernel.py",
+      "kda-cake-ptx/kernel.py",
+      "kda-tirx-bwd/README.md"
+    ]
   }
 ]

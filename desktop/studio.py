@@ -31,6 +31,13 @@ SOURCES = {s["key"]:s for s in json.loads((ROOT/"library/sources.json").read_tex
 def starter(source):
     """Keep signatures, layout and numerical tests, omit compute bodies."""
     lines = source.splitlines()
+    # One-line exercises retain the surrounding kernel as a worked example.
+    for i, line in enumerate(lines):
+        if line.strip().startswith("# 练习 · "):
+            indent = line[:len(line)-len(line.lstrip())]
+            lines[i] = line.replace("# 练习 · ", "# TODO ")
+            lines[i+1] = indent + "pass"
+            return "\n".join(lines)
     ranges = []
     for f in ast.walk(ast.parse(source)):
         if isinstance(f, ast.FunctionDef) and f.decorator_list:
@@ -69,7 +76,7 @@ class Studio:
         cfg = configparser.ConfigParser(interpolation=None)
         cfg.read(self._home / "local.ini", encoding="utf-8-sig")
         self._prefs = dict(ssh={k:cfg.get("General", k, fallback=v) for k,v in DEFAULTS.items()},
-                           last=cfg.get("General","last",fallback="1"),
+                           last=cfg.get("General","last",fallback="50"),
                            model="gpt-5.6", custom={}, completed=[
                                str(i) for i in range(len(LABS)) if cfg.get("done",str(i),fallback="")=="yes"])
         if self._state.exists():
@@ -261,7 +268,7 @@ class Studio:
                 return {"error":"已有任务正在执行"}
             if not code.strip():
                 return {"error":"白板是空的，请先写入代码"}
-            if mode == "board" and "# TODO 在这里实现计算逻辑\n" in code and re.search(r"计算逻辑\n\s+pass\b",code):
+            if mode == "board" and re.search(r"(?m)^ +# TODO .*\n +pass\b", code):
                 return {"error":"还有未完成的函数。请替换模板中的 pass，或切换到参考代码试跑。"}
             cfg = self._prefs["ssh"]
             try:

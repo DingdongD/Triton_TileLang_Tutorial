@@ -27,6 +27,26 @@ class StudioTest(unittest.TestCase):
                 self.assertNotEqual(data["template"], data["reference"])
                 ast.parse(data["code"])
 
+    def test_beginner_boards(self):
+        for i in range(50, 62):
+            info = self.app.lesson(str(i))
+            source = info["reference"].splitlines()
+            template = info["template"].splitlines()
+            diffs = [j for j, pair in enumerate(zip(source, template)) if pair[0] != pair[1]]
+            self.assertEqual(len(diffs), 2)
+            self.assertEqual(template[diffs[-1]].strip(), "pass")
+            self.assertIn("error", self.app.start(str(i), info["template"], "board"))
+
+    def test_questions(self):
+        import json
+        from desktop.studio import UI
+        s = (UI/"checks.js").read_text(encoding="utf8").split("const questions = ")[1]
+        questions = json.loads(s)
+        self.assertEqual(len(questions), len(LABS))
+        for question, number, explanation in questions:
+            self.assertIsInstance(number, (float, int))
+            self.assertTrue(question and explanation)
+
     def test_progress_migration(self):
         (self.root/"local.ini").write_text("[General]\nlast=29\n[done]\n2=yes\n")
         (self.root/LABS[29].name).write_text("print(1)")

@@ -1,0 +1,206 @@
+>>> 00_check.py
+Python 3.11.16 | PyTorch 2.6.0+cu124
+Triton 3.2.0 | TileLang 0.1.15
+GPU NVIDIA GeForce RTX 4090 | CUDA runtime 12.4
+shape (2, 3) stride (3, 1)
+x + 1 = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]
+PASS  CUDA 张量计算通过
+>>> 01_add.py
+n=   1  grid=(1,)  末块有效=1
+n= 255  grid=(1,)  末块有效=255
+n= 256  grid=(1,)  末块有效=256
+n= 257  grid=(2,)  末块有效=1
+n=1003  grid=(4,)  末块有效=235
+PASS  向量加法与 PyTorch 一致
+>>> 02_transpose.py
+3×5  stride=(10, 2)  grid=(1, 1)  → 5×3
+33×65  stride=(130, 2)  grid=(3, 5)  → 65×33
+128×32  stride=(64, 2)  grid=(8, 2)  → 32×128
+PASS  二维转置
+>>> 03_softmax.py
+n=  1  BLOCK=1  行和=1.000000
+n= 13  BLOCK=16  行和=1.000000
+n=128  BLOCK=128  行和=1.000000
+n=513  BLOCK=1024  行和=1.000000
+PASS  Softmax 前向与反向
+>>> 04_matmul.py
+M N K = 128 128 64  max error=1.14e-05
+M N K = 67 99 45  max error=7.63e-06
+PASS  分块矩阵乘
+>>> 05_tile_add.py
+n=256  末项=-2.66094
+n=1003  末项=0.92319
+PASS  TileLang 向量加法
+>>> 06_tile_mm.py
+shape (128, 192) max error 1.33514404296875e-05
+PASS  TileLang GEMM
+>>> 07_tile_fuse.py
+shape (128, 192) max error 1.1444091796875e-05
+CUDA 源码字符数 7487
+      __1.x = max(v_.x, v__1.x);
+      __1.y = max(v_.y, v__1.y);
+      __1.z = max(v_.z, v__1.z);
+      __1.w = max(v_.w, v__1.w);
+PASS  TileLang GEMM + ReLU
+>>> 08_rmsnorm.py
+n=127  最大绝对误差=9.54e-07
+n=128  最大绝对误差=9.54e-07
+n=1003  最大绝对误差=1.43e-06
+PASS  RMSNorm
+>>> 09_bench.py
+NVIDIA GeForce RTX 4090 N = 8388608
+PyTorch     113.66 µs    885.6 GB/s
+Triton      115.71 µs    869.9 GB/s
+TileLang    115.71 µs    869.9 GB/s
+PASS  三种实现均通过校验
+>>> 10_copy.py
+1 1 填充列保持原值
+7 129 填充列保持原值
+33 33 填充列保持原值
+PASS  带步长的矩阵复制
+>>> 11_rgba.py
+首像素 [255, 127, 0, 77]
+PASS  RGBA 通道反色
+>>> 12_reverse.py
+1 首尾 0 0
+63 首尾 62 0
+64 首尾 63 0
+65 首尾 64 0
+777 首尾 776 0
+PASS  数组反转与逆操作
+>>> 13_reduce.py
+7 → 1 → 21.0
+8193 → 33 → 24573.0
+65535 → 256 → 196602.0
+PASS  两阶段求和
+>>> 14_layernorm.py
+13 常数行的输出与 bias 最大差 0.0
+128 常数行的输出与 bias 最大差 0.0
+257 常数行的输出与 bias 最大差 0.0
+PASS  LayerNorm 与仿射变换
+>>> 15_rope.py
+位置 0 最大变化 0.0
+PASS  相邻配对的 RoPE
+>>> 16_embedding.py
+无效 ID 的向量范数 0.0
+PASS  Embedding 查表
+>>> 17_scan.py
+5 含当前项 [2, 6, 6, 6, 9] 不含 [0, 2, 6, 6, 6]
+127 含当前项 [3, 6, 9, 11, 14] 不含 [0, 3, 6, 9, 11]
+512 含当前项 [1, 4, 7, 7, 7] 不含 [0, 1, 4, 7, 7]
+PASS  行内前缀和
+>>> 18_autotune.py
+8193 选中参数 B: 128, num_warps: 2, num_ctas: 1, num_stages: 2, num_buffers_warp_spec: 0, num_consumer_groups: 0, reg_dec_producer: 0, reg_inc_consumer: 0, maxnreg: None
+1048576 选中参数 B: 512, num_warps: 4, num_ctas: 1, num_stages: 2, num_buffers_warp_spec: 0, num_consumer_groups: 0, reg_dec_producer: 0, reg_inc_consumer: 0, maxnreg: None
+PASS  自动调优 SAXPY
+>>> 19_mm_grad.py
+<venv>/lib/python3.11/site-packages/torch/autograd/graph.py:823: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:180.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Y (32, 64) 最大误差 4.76837158203125e-06
+dX (32, 48) 最大误差 5.7220458984375e-06
+dW (48, 64) 最大误差 3.814697265625e-06
+PASS  矩阵乘前向与双输入梯度
+>>> 20_tile_transpose.py
+转置前后 (49, 65) (65, 49)
+PASS  TileLang 二维转置
+>>> 21_tile_reduce.py
+前三行最大值 [-2.0000839233398438, -2.0004661083221436, -2.0012598037719727]
+PASS  TileLang 行最大值
+>>> 22_tile_softmax.py
+前三行概率和 [0.9999999403953552, 1.0, 1.0]
+PASS  TileLang 稳定 Softmax
+>>> 23_tile_gemv.py
+最大误差 7.62939453125e-06
+PASS  矩阵向量乘 GEMV
+>>> 24_tile_swiglu.py
+输入输出 (23, 1024) (23, 512)
+PASS  融合 SwiGLU
+>>> 25_tile_bmm.py
+每批范数 [896.5445556640625, 0.0, 868.256591796875]
+PASS  三维网格批量矩阵乘
+>>> 26_topk.py
+首个 token 的专家与权重 [1, 11] [0.5653818845748901, 0.43461811542510986]
+PASS  MoE 路由 Top-2
+>>> 27_int8.py
+最大重建误差 0.014681696891784668 零行非零值 0
+PASS  逐行 INT8 量化
+>>> 28_conv.py
+1 1 左上角 0.12656958401203156
+3 7 左上角 1.1007739305496216
+33 65 左上角 -0.2491128295660019
+PASS  单通道 3×3 卷积
+>>> 29_xent.py
+平均损失 7.313720703125
+PASS  融合交叉熵
+>>> 30_banded.py
+窗口 1 最后一行可见 1
+窗口 8 最后一行可见 8
+窗口 73 最后一行可见 73
+PASS  滑动窗口因果掩码
+>>> 31_attention.py
+最大绝对误差 0.00021477043628692627
+PASS  分块在线因果注意力
+>>> 32_online_lse.py
+31 首行 LSE 90.1352310180664
+129 首行 LSE 90.13999938964844
+1003 首行 LSE 89.49147033691406
+PASS  在线 LogSumExp
+>>> 33_flash_mha.py
+17 max error 0.00024145841598510742
+128 max error 0.00010742247104644775
+197 max error 9.566545486450195e-05
+PASS  Triton FlashAttention 多头前向
+>>> 34_attention_grad.py
+<venv>/lib/python3.11/site-packages/torch/autograd/graph.py:823: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:180.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+dQ 1.7881393432617188e-07
+dK 2.5331974029541016e-07
+dV 2.384185791015625e-07
+PASS  注意力反向传播
+>>> 35_gqa_decode.py
+每个 KV 头共享给 4 个查询头
+PASS  GQA 单步解码
+>>> 36_paged_kv.py
+顺序页 [6, 1, 4] 尾页有效数 13
+PASS  分页 KV 缓存读取
+>>> 37_tile_flash.py
+误差 0.000107593834400177
+PASS  TileLang FlashAttention 前向
+>>> 38_tile_rms.py
+最大误差 9.5367431640625e-07
+PASS  TileLang RMSNorm
+>>> 39_tile_rope.py
+最大误差 2.384185791015625e-07
+PASS  TileLang 半区旋转
+>>> 40_tile_norm.py
+最大误差 4.76837158203125e-07
+PASS  TileLang LayerNorm
+>>> 41_tile_bias_gelu.py
+最大误差 2.384185791015625e-07
+PASS  偏置与 GELU 融合
+>>> 42_tile_causal.py
+最大误差 0.0
+PASS  TileLang 因果 Softmax
+>>> 43_tile_residual.py
+最大误差 4.76837158203125e-07
+PASS  残差与行缩放融合
+>>> 44_tile_pool.py
+丢弃不完整窗口后 (32, 129)
+PASS  二维最大池化
+>>> 45_tile_cosine.py
+零向量和相同向量 [0.0, 1.0]
+PASS  向量余弦相似度
+>>> 46_dropout.py
+输出均值 1.0017446279525757
+PASS  可复现 Dropout
+>>> 47_histogram.py
+前五个桶 [327, 311, 289, 296, 324]
+PASS  原子直方图
+>>> 48_outer.py
+输出 (1, 1)
+输出 (37, 59)
+输出 (128, 256)
+PASS  外积与二维广播
+>>> 49_splitk.py
+K 分块数 7 最大误差 2.09808349609375e-05
+PASS  Split-K 矩阵乘
