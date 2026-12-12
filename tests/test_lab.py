@@ -1,7 +1,6 @@
 import ast
 import json
 import re
-import shutil
 import subprocess
 import sys
 import unittest
@@ -13,8 +12,8 @@ from remote import ROOT, command
 class LabTest(unittest.TestCase):
     def test_lessons(self):
         titles = re.findall(r"(?m)^## (\d\d) · ", (ROOT / "GUIDE.md").read_text(encoding="utf-8"))
-        paths = sorted((ROOT / "lessons").glob("*.py"))
-        self.assertEqual(len(paths), 10)
+        paths = sorted((ROOT / "lessons").rglob("*.py"), key=lambda p:p.name)
+        self.assertEqual(len(paths), 32)
         self.assertEqual([p.name[:2] for p in paths], titles)
         for path in paths:
             code = path.read_text(encoding="utf-8")
@@ -42,7 +41,7 @@ class LabTest(unittest.TestCase):
         for code, status in [("print('ok')", 0), ("raise ValueError()", 1),
                              ("import time; time.sleep(5)", 124)]:
             _, data = command(dict(host="demo", python=sys.executable, timeout="1"), code)
-            with subprocess.Popen([sys.executable, ROOT / "worker.py"],
+            with subprocess.Popen([sys.executable, ROOT / "runtime/worker.py"],
                                   stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                                   stderr=subprocess.DEVNULL) as proc:
                 proc.stdin.write(data)

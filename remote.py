@@ -30,7 +30,7 @@ def command(settings, source):
     ssh = shutil.which("ssh")
     if not ssh:
         raise ValueError("未找到 OpenSSH 客户端")
-    code = base64.b64encode(zlib.compress((ROOT / "worker.py").read_bytes())).decode()
+    code = base64.b64encode(zlib.compress((ROOT / "runtime/worker.py").read_bytes())).decode()
     runner = f"""python3 -c 'import base64,zlib;exec(zlib.decompress(base64.b64decode("{code}")))'"""
     args = [ssh, "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
             "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=10",
@@ -66,9 +66,13 @@ if __name__ == "__main__":
     config = vars(parser.parse_args())
     failed = 0
     for script in config.pop("files"):
-        print(">>>", script.name, flush=True)
-        status = run(config, script)
-        if status in (130, 255):
-            sys.exit(status)
-        failed |= bool(status)
+        scripts = sorted(script.rglob("[0-9][0-9]_*.py"), key=lambda p: p.name) if script.is_dir() else [script]
+        if not scripts:
+            parser.error(f"未找到实验文件 {script}")
+        for path in scripts:
+            print(">>>", path.name, flush=True)
+            status = run(config, path)
+            if status in (130, 255):
+                sys.exit(status)
+            failed |= bool(status)
     sys.exit(failed)

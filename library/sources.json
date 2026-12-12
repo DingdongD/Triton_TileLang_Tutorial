@@ -1,0 +1,31 @@
+[
+  {
+    "key": "huandu",
+    "repo": "huandu/tilelang-tutorial",
+    "rev": "29b675b39ab3f82fea96153984a0fa3d43c47282",
+    "paths": [
+      "src/tutorial",
+      "LICENSE",
+      "CONTENT-LICENSE.md",
+      "README.md"
+    ]
+  },
+  {
+    "key": "easy-tilelang",
+    "repo": "easy-tilelang/tilelang-tutorials",
+    "rev": "6920c2941c26345c5713a44a980fae3154514450",
+    "paths": []
+  },
+  {
+    "key": "dsl-learn",
+    "repo": "dsl-learn/triton-tutorial",
+    "rev": "46ddd958bf4b182d06e9346bfbaae128cb26e7d3",
+    "paths": []
+  },
+  {
+    "key": "VikParuchuri",
+    "repo": "VikParuchuri/triton_tutorial",
+    "rev": "4f3e9ddbd923407447aa15cf2af1faf21b2adb8a",
+    "paths": []
+  }
+]

@@ -2,62 +2,110 @@
 
 在 Windows 上编辑 Python，按 F5 通过 SSH 在 Linux GPU 上执行。左侧选课，中间写代码和看结果，右侧读讲义。全程不需要在 Windows 安装 CUDA、PyTorch 或 Triton。
 
-[从零开始的学习指南](GUIDE.md) · [十个独立实验](lessons/) · [RTX 4090 实测记录](docs/validation.md)
+[从零开始的学习指南](GUIDE.md) · [32 个可运行实验](lessons/) · [四个仓库原教程](library/INDEX.md) · [RTX 4090 实测记录](docs/validation.md)
 
-![Kernel Lab 向量加法实验，使用示例主机名](docs/kernel-lab.png)
+![Kernel Lab 分块在线注意力实验，使用示例主机名](docs/kernel-lab.png)
 
 ## 先完成一次加法
 
-1. 服务器准备 Linux x86_64、NVIDIA GPU、兼容的驱动、CUDA 12 Toolkit、gcc、g++、Python 3.8+ 和 [uv](https://docs.astral.sh/uv/)。在服务器克隆仓库并进入项目目录，运行 `bash setup.sh`。已配置的服务器可以跳过。
+1. 服务器准备 Linux x86_64、NVIDIA GPU、兼容的驱动、CUDA 12 Toolkit、gcc、g++、Python 3.8+ 和 [uv](https://docs.astral.sh/uv/)。在服务器克隆仓库并进入项目目录，运行 `bash env/setup.sh`。已配置的服务器可以跳过。
 2. Windows 打开 PowerShell，用 `ssh -p 22 user@server` 验证连接。把端口、账号、主机换成自己的。向管理员核实首次连接的指纹，配置密钥登录。桌面程序使用系统 OpenSSH 的非交互模式。
 3. 在本地项目目录执行下方命令。已有 Windows 可执行文件的用户可直接双击 KernelLab.exe。
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m pip install -r env/requirements.txt
 .\.venv\Scripts\python app.py
 ```
 
 4. 在「连接设置」中填 SSH 目标、端口和 GPU 编号。默认解释器是 `~/.local/share/kernel-lab/venv/bin/python`。点「检测环境」看到 GPU 名称，再选 01，按 F5。
 5. 找到 `n=1003` 的输出。试着解释为什么有 4 个块、末块 235 个有效元素。把 BLOCK 从 256 改成 128，按 F5 验证自己的预测。
 
+## 原教程库
+
+点击左侧「原教程库」。在本机可按来源、类型和关键字筛选，浏览原文、代码片段和测验。选中有配套练习的条目后，可以直接跳回实验编辑器。新电脑可先在仓库根目录执行 `py -3.12 scripts/sync_library.py`，用 Git 下载固定版本的资料。未缓存时也能打开对应的 GitHub 原文。
+
+| 来源 | 收录范围 | 可查阅条目 |
+| --- | --- | ---: |
+| [huandu](https://github.com/huandu/tilelang-tutorial) | src/tutorial 全目录，含 39 章、逐章习题和解答、298 道自测、195 个 Python 文件、图解和笔记，另含仓库说明和许可 | 1,055 |
+| [easy-tilelang](https://github.com/easy-tilelang/tilelang-tutorials) | 17 本 Notebook、10 个 Python 示例及文档和许可 | 32 |
+| [DSL-Learn](https://github.com/dsl-learn/triton-tutorial) | 中英文讲义、Notebook、作业、源码、调优和参考资料 | 16 |
+| [Vik Paruchuri](https://github.com/VikParuchuri/triton_tutorial) | 全部 6 本 Notebook 与说明，缓存含配图 | 7 |
+
+合计 1,110 个可浏览条目。检索范围是标题和文件路径。上游资料只读，Notebook 以源单元展示，图表、公式和交互效果可查阅原站。Git 中保存 [导航](library/INDEX.md)、[版本](library/sources.json) 和 [逐文件索引](library/catalog.json)。正文和图片按各自许可留在本机缓存。仅下面 32 个独立实验经过本项目单卡 GPU 验证。昇腾、CPU 和分布式训练属于扩展阅读。
+
 ## 学习路线
 
-| 实验 | 要学会的事 | 验证方法 |
+| 主题 | 实验源码 | 解题思路 |
 | --- | --- | --- |
-| [00](lessons/00_check.py) | 理解 shape、stride、CUDA 设备 | 手算 1 到 6 的和 |
-| [01](lessons/01_add.py) / [02](lessons/02_transpose.py) | 从一维掩码推到二维索引 | 余数为 1 的尾块和跨列切片 |
-| [03](lessons/03_softmax.py) | 稳定 Softmax 与反向传播 | 对照 PyTorch autograd |
-| [04](lessons/04_matmul.py) | 用 tl.dot 沿 K 累加 | 非整块 M、N、K |
-| [05](lessons/05_tile_add.py) / [06](lessons/06_tile_mm.py) | TileLang 的 JIT、共享内存与流水线 | 与向量相加及矩阵乘参考结果对照 |
-| [07](lessons/07_tile_fuse.py) | 融合 ReLU 并查看 CUDA 源码 | 检查数值及生成的代码 |
-| [08](lessons/08_rmsnorm.py) | 独立实现 RMSNorm | 全零行和非整块列数 |
-| [09](lessons/09_bench.py) | 比较三个版本的有效带宽 | 同输入、预分配、预热和中位数 |
+| 基础与双框架对照 | [00 · 环境与张量](lessons/core/00_check.py) | [讲义](GUIDE.md#00--环境与张量) |
+| 基础与双框架对照 | [01 · 向量加法](lessons/core/01_add.py) | [讲义](GUIDE.md#01--向量加法) |
+| 基础与双框架对照 | [02 · 矩阵转置](lessons/core/02_transpose.py) | [讲义](GUIDE.md#02--矩阵转置) |
+| 基础与双框架对照 | [03 · Softmax 前反向](lessons/core/03_softmax.py) | [讲义](GUIDE.md#03--softmax-前反向) |
+| 基础与双框架对照 | [04 · 分块矩阵乘](lessons/core/04_matmul.py) | [讲义](GUIDE.md#04--分块矩阵乘) |
+| 基础与双框架对照 | [05 · 用 TileLang 加法](lessons/core/05_tile_add.py) | [讲义](GUIDE.md#05--用-tilelang-加法) |
+| 基础与双框架对照 | [06 · 共享内存与 GEMM](lessons/core/06_tile_mm.py) | [讲义](GUIDE.md#06--共享内存与-gemm) |
+| 基础与双框架对照 | [07 · 融合与源码](lessons/core/07_tile_fuse.py) | [讲义](GUIDE.md#07--融合与源码) |
+| 基础与双框架对照 | [08 · 实战 RMSNorm](lessons/core/08_rmsnorm.py) | [讲义](GUIDE.md#08--实战-rmsnorm) |
+| 基础与双框架对照 | [09 · 三种实现测速](lessons/core/09_bench.py) | [讲义](GUIDE.md#09--三种实现测速) |
+| 索引作业 | [10 · 带步长的矩阵复制](lessons/indexing/10_copy.py) | [讲义](GUIDE.md#10--带步长的矩阵复制) |
+| 索引作业 | [11 · RGBA 通道反色](lessons/indexing/11_rgba.py) | [讲义](GUIDE.md#11--rgba-通道反色) |
+| 索引作业 | [12 · 数组反转与逆操作](lessons/indexing/12_reverse.py) | [讲义](GUIDE.md#12--数组反转与逆操作) |
+| Triton 进阶 | [13 · 两阶段求和](lessons/triton/13_reduce.py) | [讲义](GUIDE.md#13--两阶段求和) |
+| Triton 进阶 | [14 · LayerNorm 与仿射变换](lessons/triton/14_layernorm.py) | [讲义](GUIDE.md#14--layernorm-与仿射变换) |
+| Triton 进阶 | [15 · 旋转位置编码 RoPE](lessons/triton/15_rope.py) | [讲义](GUIDE.md#15--旋转位置编码-rope) |
+| Triton 进阶 | [16 · Embedding 查表](lessons/triton/16_embedding.py) | [讲义](GUIDE.md#16--embedding-查表) |
+| Triton 进阶 | [17 · 行内前缀和](lessons/triton/17_scan.py) | [讲义](GUIDE.md#17--行内前缀和) |
+| Triton 进阶 | [18 · 自动调优 SAXPY](lessons/triton/18_autotune.py) | [讲义](GUIDE.md#18--自动调优-saxpy) |
+| Triton 进阶 | [19 · 矩阵乘前向与反向](lessons/triton/19_mm_grad.py) | [讲义](GUIDE.md#19--矩阵乘前向与反向) |
+| TileLang 进阶 | [20 · TileLang 二维转置](lessons/tilelang/20_tile_transpose.py) | [讲义](GUIDE.md#20--tilelang-二维转置) |
+| TileLang 进阶 | [21 · TileLang 行最大值](lessons/tilelang/21_tile_reduce.py) | [讲义](GUIDE.md#21--tilelang-行最大值) |
+| TileLang 进阶 | [22 · TileLang 稳定 Softmax](lessons/tilelang/22_tile_softmax.py) | [讲义](GUIDE.md#22--tilelang-稳定-softmax) |
+| TileLang 进阶 | [23 · 矩阵向量乘 GEMV](lessons/tilelang/23_tile_gemv.py) | [讲义](GUIDE.md#23--矩阵向量乘-gemv) |
+| TileLang 进阶 | [24 · 融合 SwiGLU](lessons/tilelang/24_tile_swiglu.py) | [讲义](GUIDE.md#24--融合-swiglu) |
+| TileLang 进阶 | [25 · 批量矩阵乘 BMM](lessons/tilelang/25_tile_bmm.py) | [讲义](GUIDE.md#25--批量矩阵乘-bmm) |
+| 模型算子 | [26 · MoE 路由 Top-2](lessons/models/26_topk.py) | [讲义](GUIDE.md#26--moe-路由-top-2) |
+| 模型算子 | [27 · 逐行 INT8 量化](lessons/models/27_int8.py) | [讲义](GUIDE.md#27--逐行-int8-量化) |
+| 模型算子 | [28 · 单通道 3×3 卷积](lessons/models/28_conv.py) | [讲义](GUIDE.md#28--单通道-33-卷积) |
+| 模型算子 | [29 · 融合交叉熵](lessons/models/29_xent.py) | [讲义](GUIDE.md#29--融合交叉熵) |
+| 模型算子 | [30 · 滑动窗口因果掩码](lessons/models/30_banded.py) | [讲义](GUIDE.md#30--滑动窗口因果掩码) |
+| 模型算子 | [31 · 分块在线因果注意力](lessons/models/31_attention.py) | [讲义](GUIDE.md#31--分块在线因果注意力) |
+
+## 工程目录
+
+| 目录 | 用途 |
+| --- | --- |
+| desktop / runtime | 桌面界面与远程进程管理。根目录 app.py、remote.py 分别为桌面、命令行入口 |
+| lessons | 按 core、indexing、triton、tilelang、models 分组的独立实验 |
+| library | 原教程的版本、目录和关联索引 |
+| env / scripts | 依赖、服务器环境、同步和打包工具 |
+| tests / docs | 回归检查、实测结果与界面截图 |
+| [archive](archive/README.md) | 旧版结果、路径变化与归档规则。仅维护 main 分支 |
 
 ## 只用命令行
 
 本地命令行执行器只依赖 Python 标准库和 OpenSSH。桌面和命令行共用同一套远程执行逻辑。
 
 ```powershell
-py -3.12 remote.py --host user@server --port 22 --gpu 0 lessons/01_add.py
-py -3.12 remote.py --host user@server --port 22 (Get-ChildItem lessons/*.py).FullName
+py -3.12 remote.py --host user@server --port 22 --gpu 0 lessons/core/01_add.py
+py -3.12 remote.py --host user@server --port 22 lessons
 ```
 
 已经在服务器项目目录中时，也可直接运行。
 
 ```bash
 source ~/.local/share/kernel-lab/venv/bin/activate
-python lessons/01_add.py
-python lessons/05_tile_add.py
+python lessons/core/01_add.py
+python lessons/core/05_tile_add.py
 ```
 
 ## 开发和打包
 
-- `app.py` 和 `editor.py` 实现 PySide6 桌面界面，`style.qss` 控制配色。教材来自 GUIDE.md，实验按文件名前缀对应章节。
-- `remote.py` 调用系统 SSH，`worker.py` 负责远端临时目录、子进程组、停止和超时。每次只传当前单文件，标准输入关闭，结束后清理临时目录。仅运行可信脚本，运行权限与 SSH 登录用户相同。
+- `app.py`、`desktop/window.py` 和 `desktop/editor.py` 实现 PySide6 桌面界面，`desktop/style.qss` 控制配色。教材来自 GUIDE.md，实验按文件名前缀对应章节。
+- `remote.py` 调用系统 SSH，`runtime/worker.py` 负责远端临时目录、子进程组、停止和超时。每次只传当前单文件，标准输入关闭，结束后清理临时目录。仅运行可信脚本，运行权限与 SSH 登录用户相同。
 - 个人连接参数和课程副本保存在本机的 `%LOCALAPPDATA%\Kernel Lab`。不会保存密码或复制私钥。外部脚本在原位置保存。
-- 本地运行 `py -3.12 -m unittest discover -s tests` 做无 GPU 检查。用 `.\build.ps1` 生成 Windows 单文件程序 `dist\KernelLab.exe`。可执行文件不纳入 Git。
-- Linux 环境使用 requirements-gpu.txt 和 requirements-linux.lock。安装脚本只操作专用用户环境及包缓存，无需 sudo。在 Ubuntu 20.04 的 GCC 9 上还会下载并解包 GCC 10。完整安装说明和常见错误见[指南](GUIDE.md)。
+- 本地运行 `py -3.12 -m unittest discover -s tests` 做无 GPU 检查。用 `.\scripts\build.ps1` 生成 Windows 单文件程序 `dist\KernelLab.exe`。可执行文件不纳入 Git。
+- Linux 环境使用 env/requirements-gpu.txt 和 env/requirements-linux.lock。安装脚本只操作专用用户环境及包缓存，无需 sudo。在 Ubuntu 20.04 的 GCC 9 上还会下载并解包 GCC 10。完整安装说明和常见错误见[指南](GUIDE.md)。
 
 ## 参考资料
 
