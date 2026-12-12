@@ -5,7 +5,8 @@
 | 版本 | 范围 | 查看 |
 | --- | --- | --- |
 | v1 | 00–09 的首次测试与界面 | [提交 aec5c0f](https://github.com/DingdongD/Triton_TileLang_Tutorial/tree/aec5c0fdc4efd269938ffbc1b86dcc59b5038ffb) · [记录](v1/validation.md) · [截图](v1/kernel-lab.png) |
-| 当前 | 00–31 与四源教程库 | [复测](../docs/validation.md) · [上游索引](../library/INDEX.md) |
+| v2 | 00–31 与四源教程库 | [提交 86c7921](https://github.com/DingdongD/Triton_TileLang_Tutorial/tree/86c7921) · [记录](v2/validation.md) · [截图](v2/kernel-lab.png) |
+| 当前 | 00–49 与一体化工作台 | [复测](../docs/validation.md) · [上游索引](../library/INDEX.md) |
 
 ## 维护流程
 

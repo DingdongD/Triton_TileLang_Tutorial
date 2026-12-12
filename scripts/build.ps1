@@ -7,6 +7,6 @@ if (-not (Test-Path $Python)) {
 }
 & $Python -m pip install -r env/requirements.txt pyinstaller==6.16.0
 if ($LASTEXITCODE) { throw 'Dependency installation failed' }
-& $Python -m PyInstaller --windowed --onefile --name KernelLab --icon desktop/lab.ico --noconfirm --add-data 'runtime/worker.py:runtime' --add-data 'lessons:lessons' --add-data 'library:library' --add-data 'GUIDE.md:.' --add-data 'desktop/style.qss:desktop' app.py
+& $Python -m PyInstaller --windowed --onefile --name KernelLab --icon desktop/lab.ico --noconfirm --add-data 'runtime/worker.py:runtime' --add-data 'lessons:lessons' --add-data 'library:library' --add-data 'GUIDE.md:.' --exclude-module PySide6 --exclude-module PyQt5 --add-data 'desktop/ui:desktop/ui' app.py
 if ($LASTEXITCODE) { throw 'Packaging failed' }
 Write-Output (Join-Path $Root 'dist\KernelLab.exe')

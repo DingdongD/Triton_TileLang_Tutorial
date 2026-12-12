@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kernel Lab</title>
+<link rel="stylesheet" href="vendor/editor.css"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="panels.css"></head><body>
+<header><div class="brand"><span class="logo"><i data-lucide="layers-3"></i></span>Kernel Lab</div>
+<button data-do="nav" title="折叠目录"><i data-lucide="panel-left"></i></button>
+<span class="crumb">学习工作台</span><i data-lucide="chevron-right" class="crumb"></i><strong id="crumb"></strong>
+<div class="spacer"></div><button data-do="stats"><i data-lucide="calendar-days"></i>学习记录</button>
+<button data-do="settings" id="host"></button><button data-do="settings" title="设置"><i data-lucide="settings-2"></i></button>
+</header>
+<main>
+<aside>
+<div class="course-top"><div class="row"><b>学习路径</b><span id="total"></span></div><div class="bar"><div id="progress"></div></div>
+<div class="search"><i data-lucide="search"></i><input placeholder="查找课程、算子…" id="query"></div>
+<div class="filters" id="filters"></div></div>
+<nav id="menu"></nav>
+<div class="foot"><button data-do="custom" class="wide"><i data-lucide="circle-plus"></i>添加自定义习题</button><div id="mini" data-do="stats"></div></div>
+</aside>
+<section id="study" class="sheet">
+<div id="tabs" class="tabs"></div>
+<div id="page"></div>
+</section>
+<div id="grip" title="拖动调整阅读区宽度"></div>
+<section id="workbench">
+<div class="work-head"><div class="switch"><button id="boardTab" data-do="board"><i data-lucide="square-pen"></i>我的白板</button><button id="refTab" data-do="ref"><i data-lucide="book-open"></i>参考代码</button></div>
+<div class="spacer"></div><button data-do="save" title="本地保存 Ctrl+S"><i data-lucide="save"></i></button><button data-do="files" title="文件与白板"><i data-lucide="ellipsis"></i></button>
+<button class="primary" data-do="run" id="run"></button>
+<div id="fileMenu" hidden></div></div>
+<div id="editor"><div class="filename"><i data-lucide="file-code-2"></i><span id="fname"></span><span id="saveState"></span><div class="spacer"></div><button data-do="wrap" title="自动换行"><i data-lucide="wrap-text"></i></button><button data-do="find" title="搜索代码"><i data-lucide="search"></i></button><button data-do="full" title="切换专注编程"><i data-lucide="maximize-2"></i></button></div>
+<div id="code"></div></div>
+<div id="vertical"></div>
+<div id="terminal"><div class="terminal-head"><i data-lucide="terminal"></i>运行输出<span id="status">等待运行</span><div class="spacer"></div><button data-do="copy" title="复制输出"><i data-lucide="copy"></i></button><button data-do="clear" title="清空输出"><i data-lucide="trash-2"></i></button></div>
+<pre id="output">在白板完成代码，按 F5 发送到远端 GPU。
+也可以先切换到「参考代码」试跑示例。</pre></div>
+</section>
+</main>
+<div id="toast" hidden></div>
+<script src="vendor/lucide.min.js"></script><script src="vendor/editor.js"></script>
+<script src="vendor/markdown-it.min.js"></script><script src="vendor/katex.min.js"></script><script src="vendor/texmath.js"></script>
+<script src="checks.js"></script><script src="graphics.js"></script><script src="studio.js"></script>
+</body></html>

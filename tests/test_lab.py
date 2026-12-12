@@ -13,7 +13,7 @@ class LabTest(unittest.TestCase):
     def test_lessons(self):
         titles = re.findall(r"(?m)^## (\d\d) · ", (ROOT / "GUIDE.md").read_text(encoding="utf-8"))
         paths = sorted((ROOT / "lessons").rglob("*.py"), key=lambda p:p.name)
-        self.assertEqual(len(paths), 32)
+        self.assertEqual(len(paths), 50)
         self.assertEqual([p.name[:2] for p in paths], titles)
         for path in paths:
             code = path.read_text(encoding="utf-8")

@@ -1,0 +1,142 @@
+>>> 00_check.py
+Python 3.11.16 | PyTorch 2.6.0+cu124
+Triton 3.2.0 | TileLang 0.1.15
+GPU NVIDIA GeForce RTX 4090 | CUDA runtime 12.4
+shape (2, 3) stride (3, 1)
+x + 1 = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]
+PASS  CUDA 张量计算通过
+>>> 01_add.py
+n=   1  grid=(1,)  末块有效=1
+n= 255  grid=(1,)  末块有效=255
+n= 256  grid=(1,)  末块有效=256
+n= 257  grid=(2,)  末块有效=1
+n=1003  grid=(4,)  末块有效=235
+PASS  向量加法与 PyTorch 一致
+>>> 02_transpose.py
+3×5  stride=(10, 2)  grid=(1, 1)  → 5×3
+33×65  stride=(130, 2)  grid=(3, 5)  → 65×33
+128×32  stride=(64, 2)  grid=(8, 2)  → 32×128
+PASS  二维转置
+>>> 03_softmax.py
+n=  1  BLOCK=1  行和=1.000000
+n= 13  BLOCK=16  行和=1.000000
+n=128  BLOCK=128  行和=1.000000
+n=513  BLOCK=1024  行和=1.000000
+PASS  Softmax 前向与反向
+>>> 04_matmul.py
+M N K = 128 128 64  max error=1.14e-05
+M N K = 67 99 45  max error=7.63e-06
+PASS  分块矩阵乘
+>>> 05_tile_add.py
+n=256  末项=-2.66094
+n=1003  末项=0.92319
+PASS  TileLang 向量加法
+>>> 06_tile_mm.py
+shape (128, 192) max error 1.33514404296875e-05
+PASS  TileLang GEMM
+>>> 07_tile_fuse.py
+shape (128, 192) max error 1.1444091796875e-05
+CUDA 源码字符数 7487
+      __1.x = max(v_.x, v__1.x);
+      __1.y = max(v_.y, v__1.y);
+      __1.z = max(v_.z, v__1.z);
+      __1.w = max(v_.w, v__1.w);
+PASS  TileLang GEMM + ReLU
+>>> 08_rmsnorm.py
+n=127  最大绝对误差=9.54e-07
+n=128  最大绝对误差=9.54e-07
+n=1003  最大绝对误差=1.43e-06
+PASS  RMSNorm
+>>> 09_bench.py
+NVIDIA GeForce RTX 4090 N = 8388608
+PyTorch     112.64 µs    893.7 GB/s
+Triton      114.69 µs    877.7 GB/s
+TileLang    114.69 µs    877.7 GB/s
+PASS  三种实现均通过校验
+>>> 10_copy.py
+1 1 填充列保持原值
+7 129 填充列保持原值
+33 33 填充列保持原值
+PASS  带步长的矩阵复制
+>>> 11_rgba.py
+首像素 [255, 127, 0, 77]
+PASS  RGBA 通道反色
+>>> 12_reverse.py
+1 首尾 0 0
+63 首尾 62 0
+64 首尾 63 0
+65 首尾 64 0
+777 首尾 776 0
+PASS  数组反转与逆操作
+>>> 13_reduce.py
+7 → 1 → 21.0
+8193 → 33 → 24573.0
+65535 → 256 → 196602.0
+PASS  两阶段求和
+>>> 14_layernorm.py
+13 常数行的输出与 bias 最大差 0.0
+128 常数行的输出与 bias 最大差 0.0
+257 常数行的输出与 bias 最大差 0.0
+PASS  LayerNorm 与仿射变换
+>>> 15_rope.py
+位置 0 最大变化 0.0
+PASS  相邻配对的 RoPE
+>>> 16_embedding.py
+无效 ID 的向量范数 0.0
+PASS  Embedding 查表
+>>> 17_scan.py
+5 含当前项 [0, 3, 3, 4, 6] 不含 [0, 0, 3, 3, 4]
+127 含当前项 [3, 3, 4, 8, 8] 不含 [0, 3, 3, 4, 8]
+512 含当前项 [2, 4, 7, 9, 10] 不含 [0, 2, 4, 7, 9]
+PASS  行内前缀和
+>>> 18_autotune.py
+8193 选中参数 B: 512, num_warps: 4, num_ctas: 1, num_stages: 2, num_buffers_warp_spec: 0, num_consumer_groups: 0, reg_dec_producer: 0, reg_inc_consumer: 0, maxnreg: None
+1048576 选中参数 B: 1024, num_warps: 8, num_ctas: 1, num_stages: 2, num_buffers_warp_spec: 0, num_consumer_groups: 0, reg_dec_producer: 0, reg_inc_consumer: 0, maxnreg: None
+PASS  自动调优 SAXPY
+>>> 19_mm_grad.py
+<venv>/lib/python3.11/site-packages/torch/autograd/graph.py:823: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:180.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Y (32, 64) 最大误差 4.76837158203125e-06
+dX (32, 48) 最大误差 5.7220458984375e-06
+dW (48, 64) 最大误差 3.814697265625e-06
+PASS  矩阵乘前向与双输入梯度
+>>> 20_tile_transpose.py
+转置前后 (49, 65) (65, 49)
+PASS  TileLang 二维转置
+>>> 21_tile_reduce.py
+前三行最大值 [-2.0006611347198486, -2.0059094429016113, -2.000046491622925]
+PASS  TileLang 行最大值
+>>> 22_tile_softmax.py
+前三行概率和 [1.0, 0.9999999403953552, 1.0]
+PASS  TileLang 稳定 Softmax
+>>> 23_tile_gemv.py
+最大误差 7.62939453125e-06
+PASS  矩阵向量乘 GEMV
+>>> 24_tile_swiglu.py
+输入输出 (23, 1024) (23, 512)
+PASS  融合 SwiGLU
+>>> 25_tile_bmm.py
+每批范数 [886.9920654296875, 0.0, 871.2223510742188]
+PASS  三维网格批量矩阵乘
+>>> 26_topk.py
+首个 token 的专家与权重 [1, 11] [0.5653818845748901, 0.43461811542510986]
+PASS  MoE 路由 Top-2
+>>> 27_int8.py
+最大重建误差 0.014681696891784668 零行非零值 0
+PASS  逐行 INT8 量化
+>>> 28_conv.py
+1 1 左上角 -0.053349822759628296
+3 7 左上角 3.4938600063323975
+33 65 左上角 0.43141719698905945
+PASS  单通道 3×3 卷积
+>>> 29_xent.py
+平均损失 7.313720703125
+PASS  融合交叉熵
+>>> 30_banded.py
+窗口 1 最后一行可见 1
+窗口 8 最后一行可见 8
+窗口 73 最后一行可见 73
+PASS  滑动窗口因果掩码
+>>> 31_attention.py
+最大绝对误差 0.00021477043628692627
+PASS  分块在线因果注意力

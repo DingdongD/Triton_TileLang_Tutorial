@@ -11,3 +11,7 @@ build/
 .idea/
 workspace/
 *.log
+*.dpapi
+*.sqlite3*
+studio.json
+boards/
