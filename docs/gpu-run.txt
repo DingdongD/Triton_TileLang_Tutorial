@@ -1,0 +1,57 @@
+>>> 00_check.py
+Python 3.11.16 | PyTorch 2.6.0+cu124
+Triton 3.2.0 | TileLang 0.1.15
+GPU NVIDIA GeForce RTX 4090 | CUDA runtime 12.4
+shape (2, 3) stride (3, 1)
+x + 1 = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]
+PASS  CUDA 张量计算通过
+>>> 01_add.py
+n=   1  grid=(1,)  末块有效=1
+n= 255  grid=(1,)  末块有效=255
+n= 256  grid=(1,)  末块有效=256
+n= 257  grid=(2,)  末块有效=1
+n=1003  grid=(4,)  末块有效=235
+PASS  向量加法与 PyTorch 一致
+>>> 02_transpose.py
+3×5  stride=(10, 2)  grid=(1, 1)  → 5×3
+33×65  stride=(130, 2)  grid=(3, 5)  → 65×33
+128×32  stride=(64, 2)  grid=(8, 2)  → 32×128
+PASS  二维转置
+>>> 03_softmax.py
+n=  1  BLOCK=1  行和=1.000000
+n= 13  BLOCK=16  行和=1.000000
+n=128  BLOCK=128  行和=1.000000
+n=513  BLOCK=1024  行和=1.000000
+PASS  Softmax 前向与反向
+>>> 04_matmul.py
+M N K = 128 128 64  max error=1.14e-05
+M N K = 67 99 45  max error=7.63e-06
+PASS  分块矩阵乘
+>>> 05_tile_add.py
+n=256  末项=-2.66094
+2026-12-12 10:30:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `kernel` with `out_idx=[2]`
+2026-12-12 10:30:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `kernel`
+n=1003  末项=0.92319
+PASS  TileLang 向量加法
+>>> 06_tile_mm.py
+shape (128, 192) max error 1.33514404296875e-05
+PASS  TileLang GEMM
+>>> 07_tile_fuse.py
+shape (128, 192) max error 1.1444091796875e-05
+CUDA 源码字符数 7487
+      __1.x = max(v_.x, v__1.x);
+      __1.y = max(v_.y, v__1.y);
+      __1.z = max(v_.z, v__1.z);
+      __1.w = max(v_.w, v__1.w);
+PASS  TileLang GEMM + ReLU
+>>> 08_rmsnorm.py
+n=127  最大绝对误差=9.54e-07
+n=128  最大绝对误差=9.54e-07
+n=1003  最大绝对误差=1.43e-06
+PASS  RMSNorm
+>>> 09_bench.py
+NVIDIA GeForce RTX 4090 N = 8388608
+PyTorch     113.57 µs    886.4 GB/s
+Triton      114.69 µs    877.7 GB/s
+TileLang    114.69 µs    877.7 GB/s
+PASS  三种实现均通过校验

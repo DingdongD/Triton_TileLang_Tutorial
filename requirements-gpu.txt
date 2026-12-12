@@ -1,0 +1,5 @@
+torch==2.6.0
+triton==3.2.0
+tilelang==0.1.15
+numpy==1.26.4
+setuptools==75.8.2
